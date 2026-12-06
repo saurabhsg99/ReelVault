@@ -8,7 +8,7 @@
 
 ## Screenshots
 
-![ReelVault library showing saved Reels and collections](docs/images/library.png)
+![ReelVault library showing saved Reels and collections](docs/images/homepage.png)
 
 ## Features
 
