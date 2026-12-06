@@ -6,6 +6,10 @@
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
 ![Storage](https://img.shields.io/badge/Storage-SQLite-003B57?logo=sqlite&logoColor=white)
 
+## Screenshots
+
+![ReelVault library showing saved Reels and collections](docs/images/library.png)
+
 ## Features
 
 - **Search your saves** by caption, creator, hashtag, note, or Instagram shortcode.
