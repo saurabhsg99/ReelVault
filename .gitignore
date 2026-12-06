@@ -1,0 +1,20 @@
+﻿# Python virtual environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local library database and SQLite sidecars
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+
+# Instagram exports can contain private saved-post history
+imports/*
+!imports/.gitkeep
+
+# Local secrets and runtime files
+.env
+.env.*
+!.env.example
+*.log
