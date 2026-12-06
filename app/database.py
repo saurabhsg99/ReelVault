@@ -1,13 +1,24 @@
 from pathlib import Path
 import sqlite3
+from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / 'data' / 'reelvault.db'
+
+def saved_order(value):
+    if not value: return None
+    value=str(value).strip()
+    for fmt in ('%b %d, %Y %I:%M %p','%B %d, %Y %I:%M %p','%b %d, %Y','%B %d, %Y'):
+        try: return datetime.strptime(value,fmt).timestamp()
+        except ValueError: pass
+    try: return datetime.fromisoformat(value).timestamp()
+    except ValueError: return None
 
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
+    db.create_function('saved_order',1,saved_order,deterministic=True)
     db.execute('PRAGMA foreign_keys=ON')
     db.execute('PRAGMA journal_mode=WAL')
     return db

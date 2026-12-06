@@ -59,7 +59,18 @@ def media(q:str='',category:str='',kind:str='',collection:str='',favorite:bool=F
     if collection:
         where.append('EXISTS (SELECT 1 FROM media_collections mc JOIN collections c ON c.id=mc.collection_id WHERE mc.media_id=m.id AND c.name=?)'); args.append(collection)
     clause=' WHERE '+' AND '.join(where)
-    order='m.saved_at DESC,m.id DESC' if sort=='recent' else ('m.creator_username COLLATE NOCASE' if sort=='creator' else 'm.id DESC')
+    orders={
+        'added_desc':'m.created_at DESC,m.id DESC',
+        'added_asc':'m.created_at ASC,m.id ASC',
+        'saved_desc':'CASE WHEN saved_order(m.saved_at) IS NULL THEN 1 ELSE 0 END,saved_order(m.saved_at) DESC,m.id DESC',
+        'saved_asc':'CASE WHEN saved_order(m.saved_at) IS NULL THEN 1 ELSE 0 END,saved_order(m.saved_at) ASC,m.id ASC',
+        'creator_asc':'COALESCE(NULLIF(m.creator_username,\'\'),NULLIF(m.creator_name,\'\'),\'\') COLLATE NOCASE ASC,m.id ASC',
+        'creator_desc':'COALESCE(NULLIF(m.creator_username,\'\'),NULLIF(m.creator_name,\'\'),\'\') COLLATE NOCASE DESC,m.id DESC',
+        # Keep older UI links working.
+        'recent':'CASE WHEN saved_order(m.saved_at) IS NULL THEN 1 ELSE 0 END,saved_order(m.saved_at) DESC,m.id DESC',
+        'creator':'COALESCE(NULLIF(m.creator_username,\'\'),NULLIF(m.creator_name,\'\'),\'\') COLLATE NOCASE ASC,m.id ASC',
+    }
+    order=orders.get(sort,orders['saved_desc'])
     with connect() as db:
         total=db.execute('select count(*) from media m'+clause,args).fetchone()[0]
         rows=db.execute('''SELECT m.*, (SELECT group_concat(c.name,' | ') FROM media_collections mc JOIN collections c ON c.id=mc.collection_id WHERE mc.media_id=m.id) collection_names

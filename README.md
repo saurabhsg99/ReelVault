@@ -13,7 +13,7 @@
 ## Features
 
 - **Search your saves** by caption, creator, hashtag, note, or Instagram shortcode.
-- **Filter and sort** by Reel or post, category, favourite, collection, and recent saves.
+- **Filter and sort** by Reel or post, category, favourite, collection, recently or oldest saved, date added, or creator name. The library opens with recently saved items first.
 - **Browse collections** imported from Instagram and see each item's collection names on its card.
 - **View post thumbnails** when Instagram makes the image available.
 - **Organize your library** with category suggestions, editable categories, personal notes, favourites, and an archive.
